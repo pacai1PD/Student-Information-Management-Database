@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>课程详情 - {{ course['name'] }}</title>
+</head>
+<body>
+
+<h1>课程详情</h1>
+
+<div>
+    <h2>{{ course['name'] }}</h2>
+    <p>学分: {{ course['credit'] }}</p>
+    <p>授课教师: {{ course['teacher'] or '未设置' }}</p>
+</div>
+
+<h3>学生成绩列表</h3>
+{% if students_scores %}
+<table border="1">
+    <thead>
+        <tr>
+            <th>学生ID</th>
+            <th>学生姓名</th>
+            <th>年龄</th>
+            <th>专业</th>
+            <th>成绩</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students_scores %}
+        <tr>
+            <td>{{ student['id'] }}</td>
+            <td>{{ student['name'] }}</td>
+            <td>{{ student['age'] or '-' }}</td>
+            <td>{{ student['major'] or '-' }}</td>
+            <td>{{ student['score'] or '未录入' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>暂无学生选修此课程</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('courses') }}">返回课程列表</a>
+
+</body>
+</html>

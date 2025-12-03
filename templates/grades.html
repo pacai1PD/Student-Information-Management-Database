@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>成绩管理</title>
+</head>
+<body>
+
+<h1>成绩管理</h1>
+
+<h3>录入成绩</h3>
+<form action="/add_grade" method="POST">
+    <select name="student_id" required>
+        <option value="">选择学生</option>
+        {% for s in students %}
+        <option value="{{ s['id'] }}">{{ s['name'] }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="course_id" required>
+        <option value="">选择课程</option>
+        {% for c in courses %}
+        <option value="{{ c['id'] }}">{{ c['name'] }}</option>
+        {% endfor %}
+    </select>
+
+    <input name="score" placeholder="成绩" required>
+
+    <button type="submit">添加</button>
+</form>
+
+<h3>成绩列表</h3>
+<table border="1">
+<tr>
+    <th>ID</th><th>学生</th><th>课程</th><th>成绩</th><th>操作</th>
+</tr>
+{% for g in grades %}
+<tr>
+    <td>{{ g['id'] }}</td>
+    <td>{{ g['student'] }}</td>
+    <td>{{ g['course'] }}</td>
+    <td>{{ g['score'] }}</td>
+    <td>
+        <a href="/edit_grades/{{ g.id }}">编辑</a> | 
+        <a href="/delete_grades/{{ g.id }}">删除</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">返回首页</a >
+
+</body>
+</html>

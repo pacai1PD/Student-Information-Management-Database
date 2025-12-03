@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>课程管理</title>
+</head>
+<body>
+
+<h1>课程管理</h1>
+
+<h3>新增课程</h3>
+<form action="/add_course" method="POST">
+    <input name="name" placeholder="课程名" required>
+    <input name="credit" placeholder="学分" required>
+    <input name="teacher" placeholder="授课教师">
+    <button type="submit">添加课程</button>
+</form>
+
+<h3>课程列表</h3>
+<table border="1">
+<tr><th>ID</th><th>课程名</th><th>教师</th><th>操作</th></tr>
+{% for c in courses %}
+<tr>
+    <td>{{ c['id'] }}</td>
+    <td>{{ c['name'] }}</td>
+    <td>{{ c['teacher'] }}</td>
+    <td><a href="/courses/{{ c['id'] }}">详情</a> | <a href="/edit_courses/{{ c['id'] }}">编辑</a> | <a href="/delete_course/{{ c['id'] }}">删除</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">返回首页</a >
+
+</body>
+</html>

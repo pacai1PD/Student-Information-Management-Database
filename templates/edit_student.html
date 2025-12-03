@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>编辑学生</title>
+</head>
+<body>
+
+<h2>编辑学生信息</h2>
+
+<form method="POST">
+    <p>姓名：</p >
+    <input name="name" value="{{ student['name'] }}" required>
+
+    <p>年龄：</p >
+    <input name="age" value="{{ student['age'] }}" required>
+
+    <p>专业：</p >
+    <input name="major" value="{{ student['major'] }}" required>
+
+    <br><br>
+    <button type="submit">提交修改</button>
+</form>
+
+<br>
+<a href="/students">返回</a >
+
+</body>
+</html>

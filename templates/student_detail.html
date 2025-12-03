@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>学生详情</title>
+</head>
+<body>
+
+<h2>{{ student['name'] }} 的详细信息</h2>
+
+<p><b>年龄：</b>{{ student['age'] }}</p >
+<p><b>专业：</b>{{ student['major'] }}</p >
+
+<hr>
+
+<h3>课程成绩</h3>
+<table border="1">
+<tr>
+    <th>课程名</th><th>成绩</th>
+</tr>
+{% for g in grades %}
+<tr>
+    <td>{{ g['course'] }}</td>
+    <td>{{ g['score'] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/students">返回学生列表</a >
+
+</body>
+</html>

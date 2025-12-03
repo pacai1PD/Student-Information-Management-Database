@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>学生管理</title>
+</head>
+<body>
+
+<h1>学生管理</h1>
+
+<form action="/students/search" method="GET">
+    <input name="q" placeholder="搜索学生">
+    <button type="submit">搜索</button>
+</form>
+
+<h3>新增学生</h3>
+<form action="/add_student" method="POST">
+    <input name="name" placeholder="姓名" required>
+    <input name="age" placeholder="年龄" required>
+    <input name="major" placeholder="专业" required>
+    <button type="submit">添加</button>
+</form>
+
+<h3>学生列表</h3>
+<table border="1">
+<tr>
+    <th>ID</th><th>姓名</th><th>年龄</th><th>专业</th><th>操作</th>
+</tr>
+{% for s in students %}
+<tr>
+    <td>{{ s['id'] }}</td>
+    <td>{{ s['name'] }}</td>
+    <td>{{ s['age'] }}</td>
+    <td>{{ s['major'] }}</td>
+    <td>
+        <a href="/student_detail/{{ s['id'] }}">详情</a > |
+        <a href="/edit_student/{{ s['id'] }}">编辑</a > |
+        <a href="/delete_student/{{ s['id'] }}">删除</a >
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">返回首页</a >
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>统计信息</title>
+</head>
+<body>
+
+<h1>系统统计信息</h1>
+
+<p><b>学生总数：</b>{{ total_students }}</p >
+<p><b>课程总数：</b>{{ total_courses }}</p >
+
+<h2>各课程平均成绩</h2>
+<table border="1">
+<tr>
+    <th>课程名称</th>
+    <th>平均成绩</th>
+</tr>
+
+{% for c in course_avgs %}
+<tr>
+    <td>{{ c['id'] }}</td>
+    <td>{{ c['name'] }}</td>
+    <td>
+        {% if c['avg_score'] %}
+            {{ "%.2f"|format(c['avg_score']) }}
+        {% else %}
+            暂无成绩
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">返回首页</a >
+
+</body>
+</html>
